@@ -5,6 +5,8 @@
 ![printer](https://img.shields.io/badge/printer-Snapmaker%20U1-informational)
 ![stock firmware](https://img.shields.io/badge/stock%20firmware-no%20flashing-brightgreen)
 
+[Website](https://bespok3d.app/) · [Docs](https://bespok3d.app/docs/) · [Release announcements](https://bespok3d.app/docs/releases/)
+
 A co-repo of optional Bespok3d add-ons for the Snapmaker U1 (and Klipper printers), each installable
 on its own from the store. A grab-bag of server-side extras and small U1 niceties: LED control, push
 notifications, monitoring, handy system utilities, G-code preview polish, and a smart top cover.
