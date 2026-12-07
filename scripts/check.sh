@@ -28,6 +28,7 @@ cd "$REPO_ROOT" || exit 1
 GCOL_DIR="$REPO_ROOT/u1-gcode-colors"
 TOP_COVER_DIR="$REPO_ROOT/u1-top-cover"
 TOP_COVER_EXTRAS="files/klipper/klippy/extras"
+TOOL_PARK_DIR="$REPO_ROOT/u1-tool-park"
 
 echo ""
 echo "u1-extras gate"
@@ -49,6 +50,10 @@ export MYPYPATH="$TOP_COVER_DIR/files/klipper/klippy"
 run_check "mypy (u1-top-cover)"       mypy_in_dir "$TOP_COVER_DIR" --explicit-package-bases \
     --namespace-packages "$TOP_COVER_EXTRAS/u1_top_cover_fan_level.py" "$TOP_COVER_EXTRAS/u1_top_cover.py"
 unset MYPYPATH
+
+run_check "pytest (u1-tool-park)"     pytest_in_dir "$TOOL_PARK_DIR" tests
+run_check "ruff (u1-tool-park)"       ruff_in_dir "$TOOL_PARK_DIR" files tests
+run_check "mypy (u1-tool-park)"       mypy_in_dir "$TOOL_PARK_DIR" files/klipper/klippy/extras/u1_tool_park.py
 
 release_trigger_check "$REPO_ROOT"
 manifest_origin_check "$REPO_ROOT"

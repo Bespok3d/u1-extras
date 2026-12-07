@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.4 (2026-12-05)
+
+- The preview shows the colors each file was sliced with, during a print too. Before, a spool
+  swapped mid print repainted the file being printed with the new spool's color.
+- A file already painted with loaded colors gets its sliced colors back when Moonraker starts.
+
 ## 0.1.3 (2026-11-09)
 
 - The preview shows the loaded colors only for the file being printed or paused. Every other file,

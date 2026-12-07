@@ -27,10 +27,12 @@ Plugins:
 - **u1-top-cover**: Let Orca's exhaust fan setting (M106 P3) drive the Snapmaker top cover's exhaust
   fan, and cool the chamber to suit the materials' softening temperature at the fan level you pick
   (U1-only).
+- **u1-tool-park**: Put the tool back in its dock after you cancel a print, or load or unload filament
+  from the screen (U1-only).
 
 Most of these plugins are Klipper/Moonraker config, patches, and shell/binary assets only; u1-gcode-colors
-carries Python (a Moonraker component and a pure mapping module), and u1-top-cover
-carries Python (Klipper extras).
+carries Python (a Moonraker component and a pure mapping module), u1-top-cover
+carries Python (Klipper extras), and so does u1-tool-park (a Klipper extra).
 
 Read `README.md` for the repo's layout, build, and release mechanics before you change anything.
 
