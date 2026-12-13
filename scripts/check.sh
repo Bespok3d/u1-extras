@@ -26,6 +26,7 @@ GCOL_DIR="$REPO_ROOT/u1-gcode-colors"
 TOP_COVER_DIR="$REPO_ROOT/u1-top-cover"
 TOP_COVER_EXTRAS="files/klipper/klippy/extras"
 TOOL_PARK_DIR="$REPO_ROOT/u1-tool-park"
+NOTIFY_DIR="$REPO_ROOT/moonraker-notify"
 
 echo ""
 echo "u1-extras gate"
@@ -51,6 +52,9 @@ unset MYPYPATH
 run_check "pytest (u1-tool-park)"     pytest_in_dir "$TOOL_PARK_DIR" tests
 run_check "ruff (u1-tool-park)"       ruff_in_dir "$TOOL_PARK_DIR" files tests
 run_check "mypy (u1-tool-park)"       mypy_in_dir "$TOOL_PARK_DIR" files/klipper/klippy/extras/u1_tool_park.py
+
+run_check "pytest (moonraker-notify)" pytest_in_dir "$NOTIFY_DIR" tests
+run_check "ruff (moonraker-notify)"   ruff_in_dir "$NOTIFY_DIR" tests
 
 release_trigger_check "$REPO_ROOT"
 manifest_origin_check "$REPO_ROOT"
